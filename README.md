@@ -2,7 +2,7 @@
 
 Projeto do desafio da DIO para especializar o **DIO Agent** em análise de vulnerabilidades e segurança de aplicações, usando instruções, conhecimento e skills em arquivos — sem treinar ou modificar o modelo de IA.
 
-O projeto parte da estrutura pública do [digitalinnovationone/dio-agent](https://github.com/digitalinnovationone/dio-agent). A estrutura-base e as skills educacionais foram preservadas; as alterações deste desafio adicionam orientação de AppSec e análise de vulnerabilidades.
+O projeto é baseado na estrutura pública do [digitalinnovationone/dio-agent](https://github.com/digitalinnovationone/dio-agent). Mantém o padrão de instruções `AGENTS.md`, a organização de conhecimento e skills, e acrescenta orientação de AppSec e análise de vulnerabilidades.
 
 ## Objetivos do desafio
 
@@ -33,7 +33,7 @@ O projeto parte da estrutura pública do [digitalinnovationone/dio-agent](https:
     ├── vulnerability-analysis/
     │   ├── SKILL.md
     │   └── README.md
-    └── [skills educacionais originais]
+    └── [skills educacionais]
 ```
 
 ## Laboratório local: SQL Injection
@@ -45,8 +45,8 @@ Requisitos: Python 3.10 ou superior. Não há dependências externas.
 ### Executar
 
 ```bash
-python app.py --mode vulnerable --username "' OR '1'='1" --password qualquer
-python app.py --mode secure --username "' OR '1'='1" --password qualquer
+python app.py --mode vulnerable --username "' OR 1=1 -- " --password qualquer
+python app.py --mode secure --username "' OR 1=1 -- " --password qualquer
 ```
 
 No primeiro comando, a entrada altera a lógica da consulta e pode retornar registros indevidamente. No segundo, a mesma entrada é tratada como dado literal e não como parte do comando SQL.
@@ -75,8 +75,8 @@ A skill orienta o agente a:
 
 ```bash
 python -m py_compile app.py
-python app.py --mode vulnerable --username "' OR '1'='1" --password qualquer
-python app.py --mode secure --username "' OR '1'='1" --password qualquer
+python app.py --mode vulnerable --username "' OR 1=1 -- " --password qualquer
+python app.py --mode secure --username "' OR 1=1 -- " --password qualquer
 python app.py --mode secure --username alice --password senha123
 ```
 
